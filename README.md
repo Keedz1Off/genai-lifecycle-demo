@@ -4,7 +4,9 @@ Stefan Somin's case study of resource cleanup in an AI application.
 
 **Expected behavior.** The application releases SQLite connections and workers when a request finishes or fails.
 
-**Recorded result.** The investigation found resources retained after failures. The same nine regression tests were used to check a local cleanup change.
+**My work.** I checked which resources remained after request failures and evaluated a local cleanup change with nine regression tests.
+
+**Recorded result.** The original application retained SQLite connections and workers after failures.
 
 ```mermaid
 flowchart LR
