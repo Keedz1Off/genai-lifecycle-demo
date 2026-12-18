@@ -8,9 +8,16 @@ The application should release its SQLite connections and workers when a request
 
 ```mermaid
 flowchart LR
-    Request["Request fails"] --> Observation["Inspect connections and workers"]
-    Observation --> Original["Original behavior retains resources"]
-    Observation --> Fix["Evaluate local cleanup change"]
+    Rule(["Request cleanup"]) --- Normal["Request succeeds"]
+    Rule --- Failure["Request fails"]
+    Normal --> Expected["Expected · release connections and workers"]
+    Failure --> Observed["Original app · some resources stayed open"]
+    class Rule boundary
+    class Normal normal
+    class Failure denied
+    classDef boundary fill:#e0e7ff,stroke:#4f46e5,color:#111827,stroke-width:2px
+    classDef normal fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:2px
+    classDef denied fill:#fce7f3,stroke:#be185d,color:#831843,stroke-width:2px
 ```
 
 ## What I verified
