@@ -1,19 +1,20 @@
-# Learn with GenAI
+# Learn with GenAI — Case Study Demo
 
-Stefan Somin's case study of resource cleanup in an AI application.
+A public case study of resource cleanup after request failures.
 
-**Expected behavior.** The application releases SQLite connections and workers when a request finishes or fails.
+## What went wrong
 
-**My work.** I checked which resources remained after request failures and evaluated a local cleanup change with nine regression tests.
-
-**Recorded result.** The original application retained SQLite connections and workers after failures.
+The application should release its SQLite connections and workers when a request finishes or fails. After failures in the original application, some resources stayed open.
 
 ```mermaid
 flowchart LR
-    A["Request finishes or fails"] --> B["Observe connections and workers"]
-    B --> C["Compare original behavior and local fix"]
+    Request["Request fails"] --> Observation["Inspect connections and workers"]
+    Observation --> Original["Original behavior retains resources"]
+    Observation --> Fix["Evaluate local cleanup change"]
 ```
 
-The result applies to the application and the resources observed in the test environment.
+## What I verified
 
-[MatrixBound Demo](https://github.com/Keedz1Off/MatrixBound-demo)
+I compared the resource behavior before and after a local cleanup change. I used the same nine regression tests to evaluate the change in the test environment.
+
+[MatrixBound Case Study Demos](https://github.com/Keedz1Off/MatrixBound-demo)
